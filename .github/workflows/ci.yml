@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests and report rebuild (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Rebuild processed panels and provenance manifest from preserved raw files
+        run: python -m factor_stability.data
+
+      - name: Run offline verification suite
+        run: python -m pytest -q
+
+      - name: Rebuild technical report from stored result tables and figures
+        run: python -m factor_stability.reporting
+
+  dashboard:
+    name: Dashboard smoke test (five sections)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Execute every dashboard section with Streamlit AppTest
+        run: |
+          python - <<'PY'
+          from streamlit.testing.v1 import AppTest
+
+          expected = [
+              "Research overview",
+              "Factor model comparison",
+              "Rolling factor exposures",
+              "Out-of-sample forecasting",
+              "Robustness and diagnostics",
+          ]
+          at = AppTest.from_file("app/dashboard.py", default_timeout=120).run()
+          assert not at.exception, [str(e) for e in at.exception]
+          radio = at.sidebar.radio[0]
+          assert radio.options == expected, radio.options
+          for section in expected:
+              at.sidebar.radio[0].set_value(section).run()
+              assert not at.exception, (section, [str(e) for e in at.exception])
+              assert len(at.markdown) > 0, section
+              print(f"OK: {section}")
+          PY
+
+  full-pipeline:
+    name: Full pipeline — studies 1-4 and report
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Rebuild processed panels from preserved raw files
+        run: python -m factor_stability.data
+
+      - name: Run all four studies and rebuild the technical report
+        run: python experiments/run_all.py
+
+      - name: Confirm the report exists after the pipeline
+        run: |
+          test -s results/reports/technical_report.pdf
+          test -s results/reports/technical_report.md

@@ -1,0 +1,4 @@
+block_length,n_portfolios,n_boot,n_ci_excludes_zero,n_boot_p_raw_sig_5pct,n_boot_p_bh_sig_5pct,n_boot_p_bonferroni_sig_5pct,n_hac_p_raw_sig_5pct,mean_boot_se_ann_pct,mean_hac_se_ann_pct
+6,25,499,8,7,5,0,7,0.7391409679335945,0.7455663281161959
+12,25,499,6,6,5,0,7,0.7572885744726513,0.7455663281161959
+24,25,499,7,6,3,0,7,0.7685564880722794,0.7455663281161959

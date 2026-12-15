@@ -1,0 +1,14 @@
+check,evidence,criterion,verdict
+S1 explanatory power,"Mean adjusted R2: CAPM 0.732, FF3 0.910, FF5 0.915.",Monotone increase from CAPM to FF5.,supported
+S1 pricing-error reduction FF5 vs FF3,Mean |alpha|: FF3 1.072pp vs FF5 1.087pp; median |alpha| 0.731pp vs 0.823pp.,FF5 mean and median |alpha| lower than FF3.,not_supported
+S1 residual pricing errors,"FF5 GRS F=3.31, p=1.29e-07; BH-significant individual alphas 5/25.",GRS rejects zero alphas jointly at 5%.,supported
+S1 HAC lag sensitivity (FF5),"FF5 raw-significant alpha counts over lags {0,3,6,12}: 0:8, 3:8, 6:7, 12:7; BH counts: 0:5, 3:5, 6:5, 12:5.",Raw and BH-significant counts each vary by at most 2 alphas across lags.,supported
+S1 HAC lag sensitivity (CAPM),"CAPM raw-significant alpha counts over lags {0,3,6,12}: 0:11, 3:10, 6:9, 12:8; BH counts: 0:7, 3:0, 6:0, 12:0.",Raw and BH-significant counts each vary by at most 2 alphas across lags.,fragile
+S4 bootstrap vs HAC alphas,"Block-12 moving-block 95% CI excludes zero for 6/25 FF5 alphas; bootstrap raw p<0.05 for 6/25, BH for 5/25; HAC raw significant 7/25.",Bootstrap and HAC agree within +/-3 significant alphas.,supported
+S2 coefficient stability,"Share of rolling windows whose 95% CI covers full-sample coefficient: const 0.93, MktRF 0.86, SMB 0.79, HML 0.77, RMW 0.80, CMA 0.86.",All terms have coverage >= 0.90.,not_supported
+S2 structural breaks at crises,"FF5 Chow BH rejections: GFC 20/25, COVID 22/25; sup-F BH rejects 20/25.",At least half of portfolios reject stability at both GFC and COVID after BH.,supported
+S2 volatility-regime exposures,Trailing-vol regime: all-term BH rejections 0/150; within-term BH rejections biggest for SMB 8/25.,At least 10% of regime interactions survive all-term BH correction.,not_supported
+S3 OOS predictability vs historical mean,Best non-benchmark OOS R2 across primary specifications: -1.46% (all OLS/ridge models/schemes); expanding OLS OOS R2=-1.72%.,At least one primary specification has OOS R2 > 0 and DM p<0.05.,not_supported
+S3 ridge vs OLS predictability,"Ridge alpha=10 OOS R2: expanding -1.46%, rolling -7.05%; best ridge alpha=1000 (expanding) OOS R2=0.33%, DM p=0.394.",At least one ridge alpha has OOS R2 > 0 with DM p<0.05.,not_supported
+S3 feature-set sensitivity,"Best OOS R2 across 6 feature sets, 2 schemes, OLS/ridge: 0.55% (rv12_only, expanding, ridge), DM p=0.438.",At least one feature set has OOS R2 > 0 with DM p<0.05.,not_supported
+S3 placebo/permutation test,Smallest one-sided placebo p-value across 4 primary specifications: 0.140 (actual OOS R2 negative / below placebo median).,At least one specification beats 95% of placebo OOS R2 values (p<0.05).,not_supported

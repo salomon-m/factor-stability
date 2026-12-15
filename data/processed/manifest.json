@@ -1,0 +1,188 @@
+{
+  "generated_year": "2026",
+  "sources": {
+    "F-F_Research_Data_5_Factors_2x3_CSV.zip": {
+      "source": "Kenneth R. French Data Library",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+      "description": "Fama-French five factors plus market excess return and one-month T-bill",
+      "path": "data/raw/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+      "sha256": "d261c5ca313a95388bd06ccbd619ab2ea89e903460542ae7b3afe1ee8e4a9422",
+      "bytes": 11961,
+      "downloaded_year": "2026"
+    },
+    "F-F_Research_Data_Factors_CSV.zip": {
+      "source": "Kenneth R. French Data Library",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+      "description": "Fama-French three-factor file (kept for provenance cross-checks)",
+      "path": "data/raw/F-F_Research_Data_Factors_CSV.zip",
+      "sha256": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba",
+      "bytes": 13094,
+      "downloaded_year": "2026"
+    },
+    "F-F_Momentum_Factor_CSV.zip": {
+      "source": "Kenneth R. French Data Library",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip",
+      "description": "Momentum factor (used in forecasting predictors and robustness extension)",
+      "path": "data/raw/F-F_Momentum_Factor_CSV.zip",
+      "sha256": "ea83a1f0152077a624330ebe273e38b7e2c817c51950acf5365fd299b25ac60b",
+      "bytes": 5612,
+      "downloaded_year": "2026"
+    },
+    "25_Portfolios_5x5_CSV.zip": {
+      "source": "Kenneth R. French Data Library",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_5x5_CSV.zip",
+      "description": "25 value-weighted portfolios formed on size and book-to-market",
+      "path": "data/raw/25_Portfolios_5x5_CSV.zip",
+      "sha256": "2620276e6c6bc05e53ced0e329e4285ade808c5f27e195e4bf4615a87e1b1e81",
+      "bytes": 549792,
+      "downloaded_year": "2026"
+    },
+    "factors_source": {
+      "type": "kenneth_french",
+      "files": [
+        "F-F_Research_Data_5_Factors_2x3_CSV.zip",
+        "F-F_Momentum_Factor_CSV.zip"
+      ]
+    },
+    "portfolios_source": {
+      "type": "kenneth_french",
+      "files": [
+        "25_Portfolios_5x5_CSV.zip"
+      ]
+    },
+    "VIXCLS.csv": {
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+      "description": "CBOE Volatility Index: VIX, daily close (FRED series VIXCLS)",
+      "path": "data/raw/VIXCLS.csv",
+      "sha256": "2742f1e6a9ea586c4068d2fa423137bbf6141f1a8a27cc50b2e774d60df2d960",
+      "bytes": 162326,
+      "downloaded_year": "2026"
+    },
+    "USREC.csv": {
+      "source": "FRED (Federal Reserve Bank of St. Louis)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=USREC",
+      "description": "NBER based recession indicator (FRED series USREC)",
+      "path": "data/raw/USREC.csv",
+      "sha256": "30b9e2eab8edc85be57f44080107f65f21b48efc05cb74a81066f4efa8bf0b2c",
+      "bytes": 26855,
+      "downloaded_year": "2026"
+    }
+  },
+  "sample": {
+    "start": "1963-07-31",
+    "end": "2026-10-31",
+    "n_months": 760,
+    "frequency": "monthly",
+    "observation_timing": "month-end; returns are for the named calendar month",
+    "units": "decimal monthly returns (raw percent values divided by 100)"
+  },
+  "data_frames": {
+    "factors": {
+      "file": "data/processed/factors.parquet",
+      "columns": [
+        "MktRF",
+        "SMB",
+        "HML",
+        "RMW",
+        "CMA",
+        "Mom",
+        "RF"
+      ],
+      "description": "US equity factor returns and risk-free rate; MktRF, SMB, HML, RMW, CMA, Mom, RF"
+    },
+    "portfolios": {
+      "file": "data/processed/portfolios.parquet",
+      "columns": [
+        "SMALL LoBM",
+        "ME1 BM2",
+        "ME1 BM3",
+        "ME1 BM4",
+        "SMALL HiBM",
+        "ME2 BM1",
+        "ME2 BM2",
+        "ME2 BM3",
+        "ME2 BM4",
+        "ME2 BM5",
+        "ME3 BM1",
+        "ME3 BM2",
+        "ME3 BM3",
+        "ME3 BM4",
+        "ME3 BM5",
+        "ME4 BM1",
+        "ME4 BM2",
+        "ME4 BM3",
+        "ME4 BM4",
+        "ME4 BM5",
+        "BIG LoBM",
+        "ME5 BM2",
+        "ME5 BM3",
+        "ME5 BM4",
+        "BIG HiBM"
+      ],
+      "description": "25 value-weighted size/book-to-market portfolio excess returns (portfolio return minus RF)"
+    },
+    "macro": {
+      "file": "data/processed/macro.parquet",
+      "columns": [
+        "VIX_mean",
+        "VIX_last",
+        "Recession"
+      ],
+      "description": "VIX monthly mean/last and NBER recession indicator aligned to the factor calendar"
+    }
+  },
+  "transformations": [
+    "French monthly percent returns divided by 100 to decimal returns.",
+    "Portfolio excess returns = portfolio value-weighted monthly return minus the one-month T-bill RF from the five-factor file.",
+    "Momentum joined by month-end date to the five-factor panel.",
+    "VIX daily closes aggregated to monthly mean and last available daily close within each month; missing holiday quotes ignored by group operations.",
+    "USREC monthly indicator mapped to month-end and aligned to the factor calendar.",
+    "Rows with any missing factor or portfolio observation removed after recording missing counts (0 rows dropped)."
+  ],
+  "missing_observations": {
+    "factors_on_common_calendar": {
+      "MktRF": 0,
+      "SMB": 0,
+      "HML": 0,
+      "RMW": 0,
+      "CMA": 0,
+      "Mom": 0,
+      "RF": 0
+    },
+    "portfolios_on_common_calendar": {
+      "SMALL LoBM": 0,
+      "ME1 BM2": 0,
+      "ME1 BM3": 0,
+      "ME1 BM4": 0,
+      "SMALL HiBM": 0,
+      "ME2 BM1": 0,
+      "ME2 BM2": 0,
+      "ME2 BM3": 0,
+      "ME2 BM4": 0,
+      "ME2 BM5": 0,
+      "ME3 BM1": 0,
+      "ME3 BM2": 0,
+      "ME3 BM3": 0,
+      "ME3 BM4": 0,
+      "ME3 BM5": 0,
+      "ME4 BM1": 0,
+      "ME4 BM2": 0,
+      "ME4 BM3": 0,
+      "ME4 BM4": 0,
+      "ME4 BM5": 0,
+      "BIG LoBM": 0,
+      "ME5 BM2": 0,
+      "ME5 BM3": 0,
+      "ME5 BM4": 0,
+      "BIG HiBM": 0
+    },
+    "macro_on_sample": {
+      "VIX_mean": 318,
+      "VIX_last": 318,
+      "Recession": 0
+    },
+    "rows_dropped_for_incomplete_overlap": 0,
+    "dropped_months": []
+  }
+}

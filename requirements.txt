@@ -1,0 +1,12 @@
+# Factor Stability & Return Predictability — runtime and test dependencies
+numpy>=2.0
+scipy>=1.13
+pandas>=2.2
+statsmodels>=0.14
+scikit-learn>=1.5
+matplotlib>=3.9
+plotly>=5.24
+streamlit>=1.40
+pyarrow>=17.0
+reportlab>=4.2
+pytest>=8.0

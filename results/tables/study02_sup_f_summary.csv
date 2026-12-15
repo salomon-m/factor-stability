@@ -1,0 +1,2 @@
+model,n_portfolios,n_reject_raw_5pct,n_reject_bh_5pct,n_reject_bonferroni_5pct,median_sup_F,median_break_date,n_boot,trim
+FF5,25,20,20,15,8.625946301794732,2001-07-31,999,0.15

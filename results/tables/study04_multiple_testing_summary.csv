@@ -1,0 +1,26 @@
+family,unit,m_tests,n_raw_sig_5pct,n_bh_sig_5pct,n_bonferroni_sig_5pct,min_p,min_bh,min_bonferroni
+Study 1 CAPM alphas (HAC),portfolio alpha,25,9,0,0,0.00561613070515429,0.07730701161356006,0.14040326762885727
+Study 1 FF3 alphas (HAC),portfolio alpha,25,6,5,5,4.618677727884949e-06,0.00011546694319712372,0.00011546694319712372
+Study 1 FF5 alphas (HAC),portfolio alpha,25,7,5,3,0.00024264091852165112,0.006066022963041278,0.006066022963041278
+Study 2 Chow FF3: Post-1973 oil shock,portfolio break test,25,10,4,1,0.0012541028603712116,0.02362233838586036,0.03135257150928029
+Study 2 Chow FF3: Start of 1990s,portfolio break test,25,22,22,10,1.9887244412556694e-10,4.9718111031391735e-09,4.9718111031391735e-09
+Study 2 Chow FF3: Global financial crisis,portfolio break test,25,19,19,17,2.2991257900757042e-10,4.876701572454959e-09,5.74781447518926e-09
+Study 2 Chow FF3: COVID-19 shock,portfolio break test,25,21,21,16,7.669989044896679e-10,1.91749726122417e-08,1.91749726122417e-08
+Study 2 Chow FF5: Post-1973 oil shock,portfolio break test,25,14,9,6,3.0560813080002915e-05,0.00047432501663039806,0.0007640203270000729
+Study 2 Chow FF5: Start of 1990s,portfolio break test,25,22,22,11,9.176126125270554e-11,2.2940315313176385e-09,2.2940315313176385e-09
+Study 2 Chow FF5: Global financial crisis,portfolio break test,25,20,20,18,1.363430347569023e-18,3.408575868922557e-17,3.408575868922557e-17
+Study 2 Chow FF5: COVID-19 shock,portfolio break test,25,22,22,18,7.322865808843806e-14,1.4433646161639822e-12,1.8307164522109513e-12
+Study 2 sup-F FF5,portfolio unknown-break test,25,20,20,15,0.001,0.0016666666666666668,0.025
+Study 2 regime interaction trailing_realized_vol: const,portfolio exposure difference,25,1,0,0,0.026266648299263395,0.6566662074815849,0.6566662074815849
+Study 2 regime interaction trailing_realized_vol: MktRF,portfolio exposure difference,25,1,0,0,0.010482288602389053,0.26205721505972634,0.26205721505972634
+Study 2 regime interaction trailing_realized_vol: SMB,portfolio exposure difference,25,11,8,4,0.0013876560602029634,0.010151042658043116,0.03469140150507408
+Study 2 regime interaction trailing_realized_vol: HML,portfolio exposure difference,25,4,0,0,0.005728481386606001,0.07037745838007911,0.14321203466515003
+Study 2 regime interaction trailing_realized_vol: RMW,portfolio exposure difference,25,4,0,0,0.00258780480055732,0.064695120013933,0.064695120013933
+Study 2 regime interaction trailing_realized_vol: CMA,portfolio exposure difference,25,3,0,0,0.016033845343047044,0.26988445278091017,0.4008461335761761
+Study 2 regime interaction lagged_vix_last: const,portfolio exposure difference,25,1,0,0,0.0400636810205107,0.7081039658103822,1.0
+Study 2 regime interaction lagged_vix_last: MktRF,portfolio exposure difference,25,0,0,0,0.12155899557628093,0.8193652017570738,1.0
+Study 2 regime interaction lagged_vix_last: SMB,portfolio exposure difference,25,2,0,0,0.028683229302910705,0.37723161640194913,0.7170807325727676
+Study 2 regime interaction lagged_vix_last: HML,portfolio exposure difference,25,3,2,0,0.002523627504496557,0.044780641527476385,0.06309068761241393
+Study 2 regime interaction lagged_vix_last: RMW,portfolio exposure difference,25,5,1,1,0.0004223776882745788,0.01055944220686447,0.01055944220686447
+Study 2 regime interaction lagged_vix_last: CMA,portfolio exposure difference,25,3,1,1,0.0008692371871467942,0.021730929678669856,0.021730929678669856
+Study 2 regime interactions RV: all 150 tests,portfolio-term exposure difference,150,24,0,0,0.0013876560602029634,0.06090625594825869,0.20814840903044451

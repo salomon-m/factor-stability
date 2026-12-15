@@ -1,0 +1,16 @@
+classification_a,classification_b,state_a,state_b,n_months
+realized_vol,vix_last,high,high,134
+realized_vol,vix_last,high,low,71
+realized_vol,vix_last,high,unclassified,207
+realized_vol,vix_last,low,high,56
+realized_vol,vix_last,low,low,169
+realized_vol,vix_last,low,unclassified,88
+realized_vol,vix_last,unclassified,high,0
+realized_vol,vix_last,unclassified,low,0
+realized_vol,vix_last,unclassified,unclassified,35
+realized_vol,NBER_recession,high,0.0,343
+realized_vol,NBER_recession,high,1.0,69
+realized_vol,NBER_recession,low,0.0,297
+realized_vol,NBER_recession,low,1.0,16
+realized_vol,NBER_recession,unclassified,0.0,35
+realized_vol,NBER_recession,unclassified,1.0,0
